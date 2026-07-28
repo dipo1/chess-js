@@ -1,0 +1,16 @@
+{
+  "name": "chess-js",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chess on an HTML table whose squares are numbered 1 to 64.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Dipo Olanipekun",
+  "license": "MIT"
+}

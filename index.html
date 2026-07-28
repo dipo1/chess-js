@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chess on an HTML table whose squares are numbered 1 to 64.">
+    <title>Chess</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f3f1ea' d='M0 0h16v16H0z'/%3E%3Cpath fill='%234c6b5d' d='M8 0h8v8H8zM0 8h8v8H0z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <section class="play">
+            <p id="status" role="status"></p>
+            <table id="board" role="presentation"></table>
+            <div class="actions">
+                <button type="button" id="new-game">New game</button>
+                <button type="button" id="undo">Undo</button>
+            </div>
+        </section>
+        <aside>
+            <h1>Chess</h1>
+            <p>Played on a plain HTML table. To the rules, it is one list of 64 numbered tiles.</p>
+            <fieldset>
+                <legend>Opponent</legend>
+                <label><input type="radio" name="opponent" value="person"> Another person</label>
+                <label><input type="radio" name="opponent" value="easy"> Easy computer</label>
+                <label><input type="radio" name="opponent" value="medium"> Medium computer</label>
+                <label><input type="radio" name="opponent" value="hard"> Hard computer</label>
+            </fieldset>
+            <fieldset id="side" class="pair">
+                <legend>You play</legend>
+                <label><input type="radio" name="side" value="w"> White</label>
+                <label><input type="radio" name="side" value="b"> Black</label>
+            </fieldset>
+            <fieldset>
+                <legend>Options</legend>
+                <label><input type="checkbox" id="numbers"> Show the tile numbers</label>
+                <label><input type="checkbox" id="compulsory"> Captures are compulsory <span>The rule in my first version. Starts a new game.</span></label>
+            </fieldset>
+            <h2>Moves</h2>
+            <ol id="moves" tabindex="0" aria-label="Moves"></ol>
+        </aside>
+    </main>
+    <dialog id="promotion" aria-label="Promote the pawn to">
+        <form method="dialog"></form>
+    </dialog>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
